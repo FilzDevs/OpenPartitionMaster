@@ -1,16 +1,28 @@
 # OpenPartitionMaster
 
-Eigenständiges Werkzeug zur Datenträgerverwaltung für Windows und Linux. Die eigenständige Desktop-Oberfläche verwendet Qt Widgets. Der Python-Prozess nutzt die Speicherwerkzeuge des Betriebssystems.
+OpenPartitionMaster ist eine Desktop-App zur Verwaltung von Datenträgern und Partitionen unter Windows und Linux. Die Qt-Oberfläche zeigt das Partitionslayout, Details zu den Volumes und die verfügbaren Aktionen für die aktuelle Auswahl.
+
+## Screenshots
+
+Beide Aufnahmen zeigen die Desktop-App mit fiktiven Datenträgern, Bezeichnungen und Größen.
+
+**Datenträgerübersicht** · Die System-SSD mit ausgewählter Home-Partition, Belegung und Einhängepunkten.
+
+![OpenPartitionMaster mit drei fiktiven Datenträgern und ausgewählter Home-Partition auf der System-SSD](docs/screenshots/datentraegeruebersicht.png)
+
+**Änderungsvorschau** · Die Archiv-Partition soll von 320 auf 384 GiB wachsen. Die Änderung ist vorgemerkt und wartet auf Bestätigung.
+
+![OpenPartitionMaster mit der vorgemerkten Größenänderung der Archiv-Partition auf 384 GiB](docs/screenshots/aenderungsvorschau.png)
 
 ## Start
 
-Empfohlener Start unter Windows und Linux mit installiertem `uv`:
+Mit installiertem `uv` im Projektordner starten.
 
 ```text
 uv run --python 3.13 python app.py
 ```
 
-`uv` richtet die lokale Umgebung und Qt-Abhängigkeiten beim ersten Start ein. Alternativ können mit Python 3.10 bis 3.14 die Qt-Abhängigkeit über `python -m pip install "PySide6-Essentials>=6.8,<7"` installiert werden. Danach startet `python app.py` das Desktop-Fenster. Zum Beenden das Fenster schließen.
+`uv` richtet die lokale Umgebung und Qt-Abhängigkeiten beim ersten Start ein. Alternativ lässt sich mit Python 3.10 bis 3.14 die Qt-Abhängigkeit über `python -m pip install "PySide6-Essentials>=6.8,<7"` installiert werden. Danach startet `python app.py` das Desktop-Fenster. Zum Beenden das Fenster schließen.
 
 Windows verwendet das integrierte PowerShell-Storage-Modul. Unter Linux liefern `lsblk` und weitere util-linux-Werkzeuge die Datenträgerdaten. Je nach Aktion werden außerdem GNU Parted, e2fsprogs, dosfstools, exfatprogs, ntfs-3g oder smartmontools benötigt. Aktionen mit fehlenden Rechten oder Programmen zeigen die Fehlermeldung im Fenster. Schreibende Verwaltungsaktionen benötigen üblicherweise Administratorrechte.
 
@@ -35,3 +47,7 @@ Windows verwendet das integrierte PowerShell-Storage-Modul. Unter Linux liefern 
 | Überschreiben und Schreibschutz | Schreibschutz | Schreibschutz und Nullüberschreiben einer Partition oder eines Datenträgers |
 
 Der Schreibzugriff auf aktive Systemdatenträger ist gesperrt. Unter Linux werden zusätzlich eingehängte Datenträger und aktive Speicherverbünde gesperrt. Die Vorschau zeigt die beabsichtigte Änderung an. Sie bietet keinen Rollback nach dem Ausführen. Clustergröße, Dateisystemprüfung und Formatierung hängen vom Dateisystem, der Plattform und den verfügbaren Systemwerkzeugen ab.
+
+## Lizenz
+
+[MIT](LICENSE)
