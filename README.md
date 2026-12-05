@@ -1,16 +1,18 @@
 # OpenPartitionMaster
 
-Eigenständiges Werkzeug zur Datenträgerverwaltung für Windows und Linux. Die Oberfläche läuft im Standardbrowser. Der lokale Python-Prozess verwendet die Speicherwerkzeuge des Betriebssystems und bindet sich nur an die Loopback-Adresse.
+Eigenständiges Werkzeug zur Datenträgerverwaltung für Windows und Linux. Die eigenständige Desktop-Oberfläche verwendet Qt Widgets. Der Python-Prozess nutzt die Speicherwerkzeuge des Betriebssystems.
 
 ## Start
 
-Erforderlich ist Python 3.10 oder neuer. Im Projektordner starten:
+Empfohlener Start unter Windows und Linux mit installiertem `uv`:
 
 ```text
-python3 app.py
+uv run --python 3.13 python app.py
 ```
 
-Unter Windows kann alternativ `py -3 app.py` verwendet werden. Windows verwendet das integrierte PowerShell-Storage-Modul. Unter Linux liefern `lsblk` und weitere util-linux-Werkzeuge die Datenträgerdaten. Je nach Aktion werden außerdem GNU Parted, e2fsprogs, dosfstools, exfatprogs, ntfs-3g oder smartmontools benötigt. Aktionen mit fehlenden Rechten oder Programmen zeigen die Fehlermeldung im Fenster. Schreibende Verwaltungsaktionen benötigen üblicherweise Administratorrechte. Zum Beenden im Terminal Strg+C drücken.
+`uv` richtet die lokale Umgebung und Qt-Abhängigkeiten beim ersten Start ein. Alternativ können mit Python 3.10 bis 3.14 die Qt-Abhängigkeit über `python -m pip install "PySide6-Essentials>=6.8,<7"` installiert werden. Danach startet `python app.py` das Desktop-Fenster. Zum Beenden das Fenster schließen.
+
+Windows verwendet das integrierte PowerShell-Storage-Modul. Unter Linux liefern `lsblk` und weitere util-linux-Werkzeuge die Datenträgerdaten. Je nach Aktion werden außerdem GNU Parted, e2fsprogs, dosfstools, exfatprogs, ntfs-3g oder smartmontools benötigt. Aktionen mit fehlenden Rechten oder Programmen zeigen die Fehlermeldung im Fenster. Schreibende Verwaltungsaktionen benötigen üblicherweise Administratorrechte.
 
 ## Funktionsstand
 

@@ -55,7 +55,7 @@ def disks():
         parsed = json.loads(result or "[]")
         return parsed if isinstance(parsed, list) else [parsed]
 
-    raw = json.loads(run("lsblk", "--json", "--bytes", "--output",
+    raw = json.loads(run("lsblk", "--json", "--bytes", "--tree", "--output",
                          "PATH,TYPE,SIZE,START,LOG-SEC,MODEL,PTTYPE,FSTYPE,LABEL,MOUNTPOINTS,FSAVAIL,RO,SERIAL,WWN,MAJ:MIN,PKNAME"))
     result = []
     for device in raw["blockdevices"]:
